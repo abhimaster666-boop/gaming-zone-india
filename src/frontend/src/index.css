@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "General Sans", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.625rem;
+
+    --background: 0.98 0 0;
+    --foreground: 0.12 0 0;
+    --card: 0.96 0 0;
+    --card-foreground: 0.12 0 0;
+    --popover: 0.96 0 0;
+    --popover-foreground: 0.12 0 0;
+
+    --primary: 0.45 0.12 260;
+    --primary-foreground: 0.95 0 0;
+
+    --secondary: 0.85 0 0;
+    --secondary-foreground: 0.25 0 0;
+    --muted: 0.88 0 0;
+    --muted-foreground: 0.45 0 0;
+
+    --accent: 0.75 0.15 70;
+    --accent-foreground: 0.12 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.92 0 0;
+    --input: 0.92 0 0;
+    --ring: 0.45 0.12 260;
+
+    --chart-1: 0.65 0.22 200;
+    --chart-2: 0.72 0.18 70;
+    --chart-3: 0.55 0.15 15;
+    --chart-4: 0.6 0.16 130;
+    --chart-5: 0.7 0.2 45;
+
+    --sidebar: 0.96 0 0;
+    --sidebar-foreground: 0.12 0 0;
+    --sidebar-primary: 0.45 0.12 260;
+    --sidebar-primary-foreground: 0.95 0 0;
+    --sidebar-accent: 0.75 0.15 70;
+    --sidebar-accent-foreground: 0.12 0 0;
+    --sidebar-border: 0.92 0 0;
+    --sidebar-ring: 0.65 0.22 200;
+  }
+
+  .dark {
+    --background: 0.12 0 0;
+    --foreground: 0.92 0 0;
+    --card: 0.18 0 0;
+    --card-foreground: 0.92 0 0;
+    --popover: 0.22 0 0;
+    --popover-foreground: 0.92 0 0;
+
+    --primary: 0.35 0.15 265;
+    --primary-foreground: 0.12 0 0;
+
+    --secondary: 0.22 0 0;
+    --secondary-foreground: 0.85 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.55 0 0;
+
+    --accent: 0.65 0.22 200;
+    --accent-foreground: 0.12 0 0;
+
+    --destructive: 0.65 0.23 15;
+    --destructive-foreground: 0.92 0 0;
+
+    --border: 0.28 0 0;
+    --input: 0.28 0 0;
+    --ring: 0.65 0.22 200;
+
+    --chart-1: 0.72 0.18 70;
+    --chart-2: 0.65 0.23 15;
+    --chart-3: 0.58 0.16 130;
+    --chart-4: 0.7 0.2 45;
+    --chart-5: 0.35 0.15 265;
+
+    --sidebar: 0.18 0 0;
+    --sidebar-foreground: 0.92 0 0;
+    --sidebar-primary: 0.35 0.15 265;
+    --sidebar-primary-foreground: 0.12 0 0;
+    --sidebar-accent: 0.65 0.22 200;
+    --sidebar-accent-foreground: 0.12 0 0;
+    --sidebar-border: 0.28 0 0;
+    --sidebar-ring: 0.65 0.22 200;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+  }
+
+  .glow-cyan-sm {
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.2);
+  }
+
+  .text-glow-accent {
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.4);
+  }
+
+  .border-accent-glow {
+    border: 2px solid oklch(var(--accent));
+    box-shadow: inset 0 0 12px rgba(0, 217, 255, 0.15);
+  }
+
+  .btn-primary {
+    @apply px-6 py-2 bg-primary text-primary-foreground rounded-full font-bold transition-smooth hover:opacity-90 active:scale-95;
+  }
+
+  .btn-accent {
+    @apply px-6 py-2 bg-accent text-accent-foreground rounded-full font-bold transition-smooth glow-cyan-sm hover:glow-cyan active:scale-95;
+  }
+
+  .badge-verified {
+    @apply inline-flex items-center gap-1 px-3 py-1 bg-accent/10 border border-accent rounded-full text-accent font-semibold text-xs;
+  }
+
+  .card-elevated {
+    @apply bg-card border border-border rounded-lg shadow-sm transition-smooth hover:shadow-md;
+  }
+}

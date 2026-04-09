@@ -1,0 +1,133 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DisputeId__197021915 = Nat;
+type DisputeStatus__720762250 =
+  {#closedBuyer; #closedSeller; #open; #resolved};
+type Dispute__799591392 =
+  {
+    var createdAt : Timestamp__301639476;
+    id : DisputeId__197021915;
+    orderId : OrderId__197865225;
+    raisedBy : UserId__158757552;
+    var reason : Text;
+    var resolution : ?Text;
+    var resolvedAt : ?Timestamp__301639476;
+    var status : DisputeStatus__720762250
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type ListingId__58075594 = Nat;
+type ListingStatus__271393237 = {#active; #pending; #removed; #sold};
+type Listing__798123527 =
+  {
+    var createdAt : Timestamp__301639476;
+    var description : Text;
+    var gameTitle : Text;
+    id : ListingId__58075594;
+    var imageUrls : [Text];
+    var price : Nat;
+    var rank : Text;
+    sellerId : UserId__158757552;
+    var status : ListingStatus__271393237;
+    var tier : Text;
+    var updatedAt : Timestamp__301639476
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OrderId__197865225 = Nat;
+type OrderStatus__393009242 =
+  {#confirmed; #disputed; #escrowed; #refunded; #released};
+type Order__141779993 =
+  {
+    buyerId : UserId__158757552;
+    var confirmedAt : ?Timestamp__301639476;
+    var createdAt : Timestamp__301639476;
+    var disputeDeadline : Timestamp__301639476;
+    var disputeId : ?DisputeId__197021915;
+    id : OrderId__197865225;
+    listingId : ListingId__58075594;
+    var price : Nat;
+    sellerId : UserId__158757552;
+    var status : OrderStatus__393009242
+  };
+type PayoutId__483253971 = Nat;
+type PayoutStatus__577953157 = {#approved; #pending; #rejected};
+type Payout__439627254 =
+  {
+    var amount : Nat;
+    id : PayoutId__483253971;
+    var notes : ?Text;
+    var requestedAt : Timestamp__301639476;
+    var resolvedAt : ?Timestamp__301639476;
+    sellerId : UserId__158757552;
+    var status : PayoutStatus__577953157
+  };
+type ReviewId__496285678 = Nat;
+type Review__513345496 =
+  {
+    var comment : Text;
+    var createdAt : Timestamp__301639476;
+    id : ReviewId__496285678;
+    orderId : OrderId__197865225;
+    var rating : Nat;
+    reviewerId : UserId__158757552;
+    sellerId : UserId__158757552
+  };
+type SellerStatus__343069408 = {#pending; #rejected; #unverified; #verified};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__451090586 = {#admin; #buyer; #seller};
+type User__98118558 =
+  {
+    var createdAt : Timestamp__301639476;
+    var displayName : Text;
+    id : UserId__158757552;
+    var isActive : Bool;
+    var role : UserRole__451090586;
+    var sellerStatus : SellerStatus__343069408;
+    var username : Text
+  };
+actor {
+  stable demoSeller : Principal;
+  stable disputes :
+    {
+      var root : Node__46230540<DisputeId__197021915, Dispute__799591392>;
+      var size : Nat__490723111
+    };
+  stable emptyImageUrls : [Text];
+  stable listings :
+    {
+      var root : Node__46230540<ListingId__58075594, Listing__798123527>;
+      var size : Nat__490723111
+    };
+  stable nextDisputeId : {var count : Nat};
+  stable nextListingId : {var count : Nat};
+  stable nextOrderId : {var count : Nat};
+  stable nextPayoutId : {var count : Nat};
+  stable nextReviewId : {var count : Nat};
+  stable orders :
+    {
+      var root : Node__46230540<OrderId__197865225, Order__141779993>;
+      var size : Nat__490723111
+    };
+  stable payouts :
+    {
+      var root : Node__46230540<PayoutId__483253971, Payout__439627254>;
+      var size : Nat__490723111
+    };
+  stable reviews :
+    {
+      var root : Node__46230540<ReviewId__496285678, Review__513345496>;
+      var size : Nat__490723111
+    };
+  stable seedNow : Int;
+  stable users :
+    {
+      var root : Node__46230540<UserId__158757552, User__98118558>;
+      var size : Nat__490723111
+    }
+};

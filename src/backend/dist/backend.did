@@ -1,0 +1,214 @@
+type UserRole = 
+ variant {
+   admin;
+   buyer;
+   seller;
+ };
+type UserPublic = 
+ record {
+   createdAt: Timestamp;
+   displayName: text;
+   id: UserId;
+   isActive: bool;
+   role: UserRole;
+   sellerStatus: SellerStatus;
+   username: text;
+ };
+type UserId = principal;
+type UpdateListingRequest = 
+ record {
+   description: opt text;
+   gameTitle: opt text;
+   id: ListingId;
+   imageUrls: opt vec text;
+   price: opt nat;
+   rank: opt text;
+   tier: opt text;
+ };
+type Timestamp = int;
+type SellerStatus = 
+ variant {
+   pending;
+   rejected;
+   unverified;
+   verified;
+ };
+type SellerRatingSummary = 
+ record {
+   averageRating: float64;
+   sellerId: UserId;
+   totalReviews: nat;
+ };
+type SellerApprovalRequest = 
+ record {
+   approve: bool;
+   reason: opt text;
+   userId: UserId;
+ };
+type ReviewPublic = 
+ record {
+   comment: text;
+   createdAt: Timestamp;
+   id: ReviewId;
+   orderId: OrderId;
+   rating: nat;
+   reviewerId: UserId;
+   sellerId: UserId;
+ };
+type ReviewId = nat;
+type ResolveDisputeRequest = 
+ record {
+   disputeId: DisputeId;
+   favorBuyer: bool;
+   resolution: text;
+ };
+type RegisterRequest = 
+ record {
+   displayName: text;
+   username: text;
+ };
+type PayoutStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type PayoutResolveRequest = 
+ record {
+   approve: bool;
+   notes: opt text;
+   payoutId: PayoutId;
+ };
+type PayoutRequest = record {amount: nat;};
+type PayoutPublic = 
+ record {
+   amount: nat;
+   id: PayoutId;
+   notes: opt text;
+   requestedAt: Timestamp;
+   resolvedAt: opt Timestamp;
+   sellerId: UserId;
+   status: PayoutStatus;
+ };
+type PayoutId = nat;
+type OrderStatus = 
+ variant {
+   confirmed;
+   disputed;
+   escrowed;
+   refunded;
+   released;
+ };
+type OrderPublic = 
+ record {
+   buyerId: UserId;
+   confirmedAt: opt Timestamp;
+   createdAt: Timestamp;
+   disputeDeadline: Timestamp;
+   disputeId: opt DisputeId;
+   id: OrderId;
+   listingId: ListingId;
+   price: nat;
+   sellerId: UserId;
+   status: OrderStatus;
+ };
+type OrderId = nat;
+type ListingStatus = 
+ variant {
+   active;
+   pending;
+   removed;
+   sold;
+ };
+type ListingPublic = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   gameTitle: text;
+   id: ListingId;
+   imageUrls: vec text;
+   price: nat;
+   rank: text;
+   sellerId: UserId;
+   status: ListingStatus;
+   tier: text;
+   updatedAt: Timestamp;
+ };
+type ListingId = nat;
+type ListingFilter = 
+ record {
+   gameTitle: opt text;
+   maxPrice: opt nat;
+   minPrice: opt nat;
+   rank: opt text;
+   status: opt ListingStatus;
+   tier: opt text;
+ };
+type DisputeStatus = 
+ variant {
+   closedBuyer;
+   closedSeller;
+   open;
+   resolved;
+ };
+type DisputePublic = 
+ record {
+   createdAt: Timestamp;
+   id: DisputeId;
+   orderId: OrderId;
+   raisedBy: UserId;
+   reason: text;
+   resolution: opt text;
+   resolvedAt: opt Timestamp;
+   status: DisputeStatus;
+ };
+type DisputeId = nat;
+type CreateReviewRequest = 
+ record {
+   comment: text;
+   orderId: OrderId;
+   rating: nat;
+ };
+type CreateOrderRequest = record {listingId: ListingId;};
+type CreateListingRequest = 
+ record {
+   description: text;
+   gameTitle: text;
+   imageUrls: vec text;
+   price: nat;
+   rank: text;
+   tier: text;
+ };
+service : {
+  approveRejectSeller: (req: SellerApprovalRequest) -> (bool);
+  confirmDelivery: (orderId: OrderId) -> (opt OrderPublic);
+  createListing: (req: CreateListingRequest) -> (ListingPublic);
+  createReview: (req: CreateReviewRequest) -> (opt ReviewPublic);
+  getDispute: (disputeId: DisputeId) -> (opt DisputePublic) query;
+  getListing: (listingId: ListingId) -> (opt ListingPublic) query;
+  getListings: (filter: ListingFilter) -> (vec ListingPublic) query;
+  getMyAvailableBalance: () -> (nat) query;
+  getMyEarnings: () -> (nat) query;
+  getMyListings: () -> (vec ListingPublic) query;
+  getMyPayouts: () -> (vec PayoutPublic) query;
+  getMyProfile: () -> (opt UserPublic) query;
+  getMyPurchases: () -> (vec OrderPublic) query;
+  getMySales: () -> (vec OrderPublic) query;
+  getOrder: (orderId: OrderId) -> (opt OrderPublic) query;
+  getSellerListings: (sellerId: UserId) -> (vec ListingPublic) query;
+  getSellerRatingSummary: (sellerId: UserId) -> (SellerRatingSummary) query;
+  getSellerReviews: (sellerId: UserId) -> (vec ReviewPublic) query;
+  getUserProfile: (userId: UserId) -> (opt UserPublic) query;
+  listOpenDisputes: () -> (vec DisputePublic) query;
+  listPendingPayouts: () -> (vec PayoutPublic) query;
+  listPendingSellers: () -> (vec UserPublic) query;
+  purchaseListing: (req: CreateOrderRequest) -> (OrderPublic);
+  raiseDispute: (orderId: OrderId, reason: text) -> (opt DisputePublic);
+  register: (req: RegisterRequest) -> (UserPublic);
+  removeListing: (listingId: ListingId) -> (bool);
+  requestPayout: (req: PayoutRequest) -> (PayoutPublic);
+  requestSellerVerification: () -> (bool);
+  resolveDispute: (req: ResolveDisputeRequest) -> (opt DisputePublic);
+  resolvePayout: (req: PayoutResolveRequest) -> (opt PayoutPublic);
+  updateListing: (req: UpdateListingRequest) -> (opt ListingPublic);
+}

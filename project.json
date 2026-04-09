@@ -1,0 +1,24 @@
+{
+  "overview": "Gaming Zone India is an online marketplace for buying and selling gaming accounts. It features secure escrow-protected transactions, seller verification badges, admin approval workflows, and a full buyer/seller experience with ratings, reviews, and dashboards.",
+  "features": [
+    "Landing page with featured deals and trust badges",
+    "Account listings with game, rank, tier, and pricing",
+    "Buyer filtering by game, price, and tier",
+    "Secure checkout with escrow payment and 14-day dispute window",
+    "Seller dashboard for managing listings and requesting payouts",
+    "Buyer purchase history with star ratings and reviews",
+    "Internet Identity login",
+    "Seller verification badge system",
+    "Admin approval for new sellers"
+  ],
+  "category": "marketplace",
+  "tags": [
+    "gaming",
+    "marketplace",
+    "escrow",
+    "india",
+    "accounts",
+    "buy-sell"
+  ],
+  "last_updated": "2026-04-09T09:23:15.650Z"
+}
